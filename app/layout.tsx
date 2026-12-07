@@ -6,6 +6,7 @@ import { CartProvider } from "./cart-context";
 import { Suspense } from "react";
 import Chatbot from "./chatbot";
 import StorefrontTracker from "./storefront-tracker";
+import MetaPixel from "./meta-pixel";
 import { STORE_NAME } from "./lib/brand";
 
 export const metadata: Metadata = {
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   // Browser extensions can add attributes to the body before React hydrates.
-  return <html lang="en" data-scroll-behavior="smooth"><body suppressHydrationWarning><CustomerAccountProvider><CartProvider>{children}<CartDrawer/></CartProvider></CustomerAccountProvider><Suspense fallback={null}><Chatbot/><StorefrontTracker/></Suspense></body></html>;
+  return <html lang="en" data-scroll-behavior="smooth"><body suppressHydrationWarning><CustomerAccountProvider><CartProvider>{children}<CartDrawer/></CartProvider></CustomerAccountProvider><MetaPixel/><Suspense fallback={null}><Chatbot/><StorefrontTracker/></Suspense></body></html>;
 }
